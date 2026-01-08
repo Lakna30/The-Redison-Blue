@@ -22,9 +22,9 @@ const benefits = [
 ];
 
 const reviews = [
-  { name: "Emily Fisher", rating: "4.5", position: "top-4 right-4" },
-  { name: "Albert Flores", rating: "4.2", position: "top-1/3 left-0" },
-  { name: "Devon Lane", rating: "4.8", position: "bottom-8 right-8" },
+  { name: "Emily Fisher", rating: "4.5", position: "-top-8 right-36" },
+  { name: "Albert Flores", rating: "4.2", position: "top-10 -left-20" },
+  { name: "Devon Lane", rating: "4.8", position: "-bottom-6 right-36" },
 ];
 
 const WhyStaySection = () => {
@@ -41,7 +41,7 @@ const WhyStaySection = () => {
           viewport={{ once: true }}
           className="text-center mb-12 lg:mb-16"
         >
-          <h2 className="section-title mb-4">
+          <h2 className="section-title mb-4 font-['Inter'] font-bold">
             Why You Should <span className="text-primary">Stay Here</span>
           </h2>
           <p className="section-subtitle mx-auto">
@@ -50,7 +50,7 @@ const WhyStaySection = () => {
         </motion.div>
 
         {/* Content Grid */}
-        <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-60 items-center">
           {/* Benefits List */}
           <div className="space-y-8">
             {benefits.map((benefit, index) => (
@@ -62,11 +62,11 @@ const WhyStaySection = () => {
                 className="group"
               >
                 <div className="flex items-start gap-4">
-                  <span className="text-4xl font-heading text-primary/20 group-hover:text-primary transition-colors">
+                  <span className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-primary text-white text-xl font-medium transition-all duration-300">
                     {benefit.number}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors font-['Inter']">
                       {benefit.title}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -86,7 +86,7 @@ const WhyStaySection = () => {
             className="relative"
           >
             {/* Main Image */}
-            <div className="rounded-2xl overflow-hidden shadow-elegant-lg">
+            <div className="rounded-none overflow-hidden shadow-elegant-lg">
               <img
                 src={roomSuite}
                 alt="Luxury suite"
@@ -99,12 +99,12 @@ const WhyStaySection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.5 }}
-              className="absolute -bottom-8 -left-8 lg:-left-12 w-[180px] lg:w-[220px] rounded-xl overflow-hidden shadow-elegant-xl border-4 border-background"
+              className="absolute top-1/3 -translate-y-1/2 -left-40 w-[180px] lg:w-[360px] rounded-none overflow-hidden shadow-elegant-xl border-background"
             >
               <img
                 src={roomBedroom}
                 alt="Luxury bedroom"
-                className="w-full h-[140px] lg:h-[160px] object-cover"
+                className="w-full h-[140px] lg:h-[200px] object-cover"
               />
             </motion.div>
 
@@ -115,16 +115,25 @@ const WhyStaySection = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.6 + index * 0.15 }}
-                className={`absolute ${review.position} bg-background rounded-lg shadow-elegant p-3 flex items-center gap-2`}
+                className={`absolute ${review.position} bg-background rounded-lg shadow-elegant p-3 flex items-center gap-2 w-[160px]`}
               >
-                <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
-                  <span className="text-xs">👤</span>
+                <div className="w-8 h-8 rounded-full overflow-hidden">
+                  <img 
+                    src={`https://i.pravatar.cc/80?img=${index + 10}`} 
+                    alt={review.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.onerror = null;
+                      target.src = `https://randomuser.me/api/portraits/${['men', 'women'][index % 2]}/${index + 10}.jpg`;
+                    }}
+                  />
                 </div>
                 <div>
-                  <p className="text-xs font-medium">{review.name}</p>
+                  <p className="text-xs font-bold">{review.name}</p>
                   <div className="flex items-center gap-1">
-                    <span className="text-primary text-xs">★</span>
-                    <span className="text-xs text-muted-foreground">{review.rating}</span>
+                    <span className="text-muted-foreground text-xs">Give Rating</span>
+                    <span className="text-xs text-primary">{review.rating}</span>
                   </div>
                 </div>
               </motion.div>

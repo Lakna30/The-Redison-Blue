@@ -55,7 +55,7 @@ const RoomsSection = () => {
           className="text-center mb-12"
         >
           <p className="text-muted-foreground text-sm mb-2">Our Room</p>
-          <h2 className="section-title">
+          <h2 className="section-title font-['Inter']">
             A World Of <span className="text-primary">Choice</span>
           </h2>
           <p className="section-subtitle mx-auto mt-4">

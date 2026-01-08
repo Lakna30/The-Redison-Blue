@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, CupSoda, Car, Landmark, Wifi } from "lucide-react";
 import heroImage from "@/assets/hero-lounge.jpg";
 
 const serviceOptions = [
@@ -19,7 +19,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="section-title leading-tight text-white"
+              className="section-title leading-tight text-white font-['Inter']"
             >
               Open The Door For A Spacious{" "}
               <span className="text-primary relative inline-flex items-center">
@@ -97,25 +97,30 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="flex flex-wrap justify-center gap-8 md:gap-16 py-12"
+            className="flex flex-wrap justify-center gap-4 md:gap-8 py-8"
           >
             {[
-              { icon: "🔒", title: "No extra", subtitle: "Charge" },
-              { icon: "🚗", title: "Car", subtitle: "Port Service" },
-              { icon: "🏛️", title: "Masseur", subtitle: "& Spa" },
-              { icon: "📶", title: "Free", subtitle: "WiFi Service" },
+              { icon: <CupSoda className="w-8 h-8 text-primary" />, title: "Welcome", subtitle: "Drinks" },
+              { icon: <Car className="w-8 h-8 text-primary" />, title: "Car", subtitle: "Rent Service" },
+              { icon: <Landmark className="w-8 h-8 text-primary" />, title: "Resort", subtitle: "& Spa" },
+              { icon: <Wifi className="w-8 h-8 text-primary" />, title: "Free", subtitle: "WiFi Service" },
             ].map((service, index) => (
               <motion.div
                 key={service.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9 + index * 0.1 }}
-                className="flex items-center gap-3 text-sm"
+                className="flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
               >
-                <span className="text-2xl">{service.icon}</span>
-                <div>
-                  <p className="font-medium text-foreground">{service.title}</p>
-                  <p className="text-muted-foreground text-xs">{service.subtitle}</p>
+                <div className="p-2">
+                  {service.icon}
+                </div>
+                <div className="text-left">
+                  <p className="font-medium text-foreground leading-tight">
+                    {service.title}
+                    <br />
+                    <span className="font-medium text-foreground leading-tight">{service.subtitle}</span>
+                  </p>
                 </div>
               </motion.div>
             ))}
