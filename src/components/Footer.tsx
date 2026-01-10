@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
 import { Button } from "./ui/button";
 import { Twitter, Facebook, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const quickLinks = ["Home", "Services", "About Us", "Contact"];
+const quickLinks = [
+  { name: "Home", path: "/home" },
+  { name: "Services", path: "/services" },
+  { name: "About Us", path: "/about" },
+  { name: "Contact", path: "/contact" }
+];
 const usefulLinks = ["Privacy policy", "Terms", "FAQ", "Blogs"];
 
 const Footer = () => {
@@ -22,13 +28,13 @@ const Footer = () => {
             <h4 className="font-semibold mb-4 text-primary font-['Inter']">Quick link</h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
-                <li key={link}>
-                  <a
-                    href={`#${link.toLowerCase().replace(" ", "")}`}
+                <li>
+                  <Link
+                    to={link.path}
                     className="text-primary-foreground/60 text-sm hover:text-primary transition-colors"
                   >
-                    {link}
-                  </a>
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>
