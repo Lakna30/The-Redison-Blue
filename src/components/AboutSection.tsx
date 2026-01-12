@@ -82,7 +82,7 @@ const AboutSection = () => {
               </div>
               
               {/* Services Cards - Overlapping */}
-              <div className="grid grid-cols-2 gap-4 -mt-20 relative z-10 px-4 right-36">
+              <div className="grid grid-cols-2 gap-4 -mt-20 relative z-10 px-4 right-0 2xl:right-36 w-full md:w-auto mx-auto md:mx-0">
                 {services.slice(0, 4).map((service, index) => (
                   <motion.div
                     key={service.title}
@@ -90,7 +90,7 @@ const AboutSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 + index * 0.1 }}
-                    className="bg-white rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300"
+                    className="bg-white rounded-xl p-3 2xl:p-4 shadow-lg hover:shadow-xl transition-all duration-300"
                   >
                     <div className="w-10 h-10 bg-primary flex items-center justify-center mb-3"
                       style={{
@@ -111,9 +111,9 @@ const AboutSection = () => {
       </section>
 
       {/* Rating Section with White Background */}
-      <section className="bg-white py-12">
+      <section className="bg-white py-8 lg:py-12 mt-60 lg:mt-0">
         <div className="section-container">
-          <div className="max-w-xs">
+            <div className="max-w-xs mx-auto md:mx-0">
             <p className="font-heading font-bold text-xl text-gray-900 mb-2">Classic Room and <br/> Interior</p>
             <div className="flex items-center gap-1 mb-2">
               {[...Array(5)].map((_, i) => (
@@ -122,7 +122,7 @@ const AboutSection = () => {
             </div>
             <p className="text-gray-600 text-sm mb-10">Excellent, 5000+ reviews</p>
             <div className="flex items-center mb-2">
-              <div className="flex -space-x-3">
+              <div className="flex -space-x-3 justify-center lg:justify-start">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <div 
                     key={i}

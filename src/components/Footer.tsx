@@ -16,14 +16,14 @@ const Footer = () => {
     <footer id="contact" className="bg-dark text-primary-foreground py-16">
       <div className="section-container">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
-          {/* Quick Links */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-12 mb-12">
+          {/* Quick Links - Order 2 on mobile, default on desktop */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="lg:pr-8"
+            className="order-2 lg:order-none lg:pr-8 text-left"
           >
             <h4 className="font-semibold mb-4 text-primary font-['Inter']">Quick link</h4>
             <ul className="space-y-2">
@@ -40,13 +40,13 @@ const Footer = () => {
             </ul>
           </motion.div>
           
-          {/* Newsletter Section */}
+          {/* Newsletter Section - Order 1 on mobile, default on desktop */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="lg:px-0 text-center"
+            className="col-span-2 lg:col-span-1 order-1 lg:order-none lg:px-0 text-center"
           >
             <h3 className="font-heading text-2xl mb-4">Get in Touch</h3>
             <p className="text-primary-foreground/60 text-sm mb-6 max-w-md mx-auto">
@@ -62,13 +62,13 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Useful Links */}
+          {/* Useful Links - Order 3 on mobile, default on desktop */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="lg:pl-8 text-right"
+            className="order-2 lg:order-none lg:pl-8 text-right"
           >
             <h4 className="font-semibold mb-4 text-primary font-['Inter']">Useful</h4>
             <ul className="space-y-2">

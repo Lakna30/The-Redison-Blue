@@ -83,14 +83,14 @@ const WhyStaySection = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3 }}
-            className="relative"
+            className="relative w-full max-w-[80%] mx-16 2xl:max-w-none 2xl:mx-0"
           >
             {/* Main Image */}
             <div className="rounded-none overflow-hidden shadow-elegant-lg">
               <img
                 src={roomSuite}
                 alt="Luxury suite"
-                className="w-full h-[400px] lg:h-[500px] object-cover"
+                className="w-full h-[250px] 2xl:h-[500px] object-cover"
               />
             </div>
 
@@ -99,12 +99,12 @@ const WhyStaySection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.5 }}
-              className="absolute top-1/3 -translate-y-1/2 -left-40 w-[180px] lg:w-[360px] rounded-none overflow-hidden shadow-elegant-xl border-background"
+              className="absolute top-1/3 -translate-y-1/2 -left-6 2xl:-left-40 w-[100px] 2xl:w-[360px] rounded-none overflow-hidden shadow-elegant-xl border-background"
             >
               <img
                 src={roomBedroom}
                 alt="Luxury bedroom"
-                className="w-full h-[140px] lg:h-[200px] object-cover"
+                className="w-full h-[80px] 2xl:h-[200px] object-cover"
               />
             </motion.div>
 
@@ -115,9 +115,9 @@ const WhyStaySection = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.6 + index * 0.15 }}
-                className={`absolute ${review.position} bg-background rounded-lg shadow-elegant p-3 flex items-center gap-2 w-[160px]`}
+                className={`absolute ${review.position.replace('left-0', 'left-1 sm:left-2 md:left-4 lg:left-0').replace('right-0', 'right-1 sm:right-2 md:right-4 lg:right-0')} bg-background rounded-lg shadow-elegant p-2 2xl:p-3 flex items-center gap-2 w-[120px] 2xl:w-[160px]`}
               >
-                <div className="w-8 h-8 rounded-full overflow-hidden">
+                <div className="w-6 h-6 2xl:w-8 2xl:h-8 rounded-full overflow-hidden flex-shrink-0">
                   <img 
                     src={`https://i.pravatar.cc/80?img=${index + 10}`} 
                     alt={review.name}
@@ -130,10 +130,10 @@ const WhyStaySection = () => {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-bold">{review.name}</p>
+                  <p className="text-[10px] sm:text-xs font-bold truncate">{review.name}</p>
                   <div className="flex items-center gap-1">
-                    <span className="text-muted-foreground text-xs">Give Rating</span>
-                    <span className="text-xs text-primary">{review.rating}</span>
+                    <span className="text-muted-foreground text-[8px] sm:text-xs">Rating</span>
+                    <span className="text-[10px] sm:text-xs text-primary">{review.rating}</span>
                   </div>
                 </div>
               </motion.div>
